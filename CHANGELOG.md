@@ -35,7 +35,7 @@ matches on `{:error, reason}` tuples needs to be updated.
   - The new `map/2` also raises when called at the end.
   - `node/1`, `branch?/1`, `children/1`, `end?/1`, `to_list/1`, `find/2` and
     `find_all/2` still work at the end.
-- Elixir 1.17 or later is required.
+- Elixir 1.18 or later is required.
 - The license has changed from MIT to the [Unlicense](https://unlicense.org/).
 
 ### Added
