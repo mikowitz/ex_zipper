@@ -1,0 +1,498 @@
+{
+  "apps": {
+    "ex_zipper": {
+      "active": 37,
+      "coverage": 1.0,
+      "covered": 37
+    },
+    "system": {
+      "active": 0,
+      "coverage": null,
+      "covered": 0
+    }
+  },
+  "components": {
+    "ex_zipper.editing": {
+      "active": 5,
+      "app": "ex_zipper",
+      "coverage": 1.0,
+      "covered": 5,
+      "form": "light",
+      "obligations": {
+        "ex_zipper.editing.I1": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test replace/2 and edit/2 change the focus without moving it",
+            "test replace/2 and edit/2 work at the root and raise at the end"
+          ]
+        },
+        "ex_zipper.editing.I2": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test insert_left/2 and insert_right/2 add an adjacent sibling, keeping the focus",
+            "test insert_left/2 and insert_right/2 raise at the root and at the end"
+          ]
+        },
+        "ex_zipper.editing.I3": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test an empty branch accepts a child",
+            "test insert_child/2 and append_child/2 raise on a leaf and at the end",
+            "test insert_child/2 and append_child/2 rebuild the branch through make_node",
+            "test insert_child/2 prepends and append_child/2 appends, focus stays on the branch"
+          ]
+        },
+        "ex_zipper.editing.I4": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test remove/1 focuses a left sibling that is a leaf or an empty branch",
+            "test remove/1 focuses the deepest rightmost descendant of a branch left sibling",
+            "test remove/1 lands where prev/1 would, over every non-root node",
+            "test remove/1 raises at the root and at the end",
+            "test remove/1 with no left sibling focuses the parent without the removed node"
+          ]
+        },
+        "ex_zipper.editing.I5": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test edits are rebuilt through the zipper's own make_node, keeping other fields",
+            "test every edit reaches the root, with the rest of the tree unchanged"
+          ]
+        }
+      }
+    },
+    "ex_zipper.error": {
+      "active": 3,
+      "app": "ex_zipper",
+      "coverage": 1.0,
+      "covered": 3,
+      "form": "light",
+      "obligations": {
+        "ex_zipper.error.I1": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test a pipeline raises at the step that failed, not at a later step",
+            "test every failure raises ExZipper.Error with its reason and the focus at failure"
+          ]
+        },
+        "ex_zipper.error.I2": {
+          "failing": 0,
+          "kind": "persisted_format",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test the reasons are exactly the documented, public set"
+          ]
+        },
+        "ex_zipper.error.I3": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test an unknown reason falls back to a generic message naming it",
+            "test every reason has a distinct, non-empty message"
+          ]
+        }
+      }
+    },
+    "ex_zipper.inspect": {
+      "active": 2,
+      "app": "ex_zipper",
+      "coverage": 1.0,
+      "covered": 2,
+      "form": "light",
+      "obligations": {
+        "ex_zipper.inspect.I1": {
+          "failing": 0,
+          "kind": "persisted_format",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test at the end of a walk, an ellipsis is followed by the root",
+            "test at the root, the focus is followed by an ellipsis",
+            "test below the root, including on the last node, the focus is between ellipses",
+            "test the focus is rendered with its own Inspect implementation"
+          ]
+        },
+        "ex_zipper.inspect.I2": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test inspect options apply to the focus",
+            "test the stored functions and crumbs are never shown"
+          ]
+        }
+      }
+    },
+    "ex_zipper.navigation": {
+      "active": 8,
+      "app": "ex_zipper",
+      "coverage": 1.0,
+      "covered": 8,
+      "form": "light",
+      "obligations": {
+        "ex_zipper.navigation.I1": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test down/1 focuses the first child with the rest as right siblings",
+            "test down/1 raises on a leaf, an empty branch and at the end"
+          ]
+        },
+        "ex_zipper.navigation.I2": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test up/1 keeps sibling order and edits made below",
+            "test up/1 raises at the root and at the end",
+            "test up/1 rebuilds the parent through make_node from its current children"
+          ]
+        },
+        "ex_zipper.navigation.I3": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test right/1 and left/1 move one sibling",
+            "test right/1 and left/1 raise at the root, at the edge, and at the end"
+          ]
+        },
+        "ex_zipper.navigation.I4": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test rightmost/1 and leftmost/1 move to the extreme sibling, keeping order",
+            "test rightmost/1 and leftmost/1 raise at the root and at the end"
+          ]
+        },
+        "ex_zipper.navigation.I5": {
+          "failing": 0,
+          "kind": "ordering",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test next/1 climbs to the nearest ancestor with a right sibling",
+            "test next/1 visits every node in pre-order, leaves and empty branches included",
+            "test over many tree shapes, prev/1 inverts next/1 and next/1 visits every node once"
+          ]
+        },
+        "ex_zipper.navigation.I6": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test every move at the end raises its own reason until root/1",
+            "test next/1 after the last node is the end, focused on the rebuilt root"
+          ]
+        },
+        "ex_zipper.navigation.I7": {
+          "failing": 0,
+          "kind": "ordering",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test over many tree shapes, prev/1 inverts next/1 and next/1 visits every node once",
+            "test prev/1 from a node whose left sibling is an empty branch stops on that branch",
+            "test prev/1 is a no-op at the root and raises at the end",
+            "test prev/1 retraces next/1 exactly, back to the root"
+          ]
+        },
+        "ex_zipper.navigation.I8": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test any sequence of moves without edits leaves the tree unchanged"
+          ]
+        }
+      }
+    },
+    "ex_zipper.traversal": {
+      "active": 4,
+      "app": "ex_zipper",
+      "coverage": 1.0,
+      "covered": 4,
+      "form": "light",
+      "obligations": {
+        "ex_zipper.traversal.I1": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test find/2 accepts any truthy value and returns nil on no match or at the end",
+            "test find/2 checks the focus first and never looks before it",
+            "test find/2 returns a zipper on the first match in walk order"
+          ]
+        },
+        "ex_zipper.traversal.I2": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test find_all/2 returns a zipper per match, in walk order",
+            "test find_all/2 starts at the focus and accepts truthy values",
+            "test the zippers find_all/2 returns are independent snapshots"
+          ]
+        },
+        "ex_zipper.traversal.I3": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test map/2 calls fun exactly once per visited node",
+            "test map/2 leaves nodes before the focus alone",
+            "test map/2 raises at the end, with the root as the focus",
+            "test map/2 replaces every node and returns the rebuilt root, not at the end"
+          ]
+        },
+        "ex_zipper.traversal.I4": {
+          "failing": 0,
+          "kind": "ordering",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test map/2 descends into the children fun returns, not the original ones",
+            "test map/2 updates a branch before visiting its children"
+          ]
+        }
+      }
+    },
+    "ex_zipper.zipper": {
+      "active": 15,
+      "app": "ex_zipper",
+      "coverage": 1.0,
+      "covered": 15,
+      "form": "light",
+      "obligations": {
+        "ex_zipper.zipper.I1": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test zipper/4 starts at the root and answers with the functions given, in argument order"
+          ]
+        },
+        "ex_zipper.zipper.I10": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test make_node/3 returns the tree function's result without changing the zipper"
+          ]
+        },
+        "ex_zipper.zipper.I11": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test end?/1 is true only after the walk passes the last node"
+          ]
+        },
+        "ex_zipper.zipper.I12": {
+          "failing": 0,
+          "kind": "ordering",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test to_list/1 handles a root that is a leaf or an empty branch",
+            "test to_list/1 lists every node in pre-order from the root",
+            "test to_list/1 walks from the focus to the end, and is empty at the end"
+          ]
+        },
+        "ex_zipper.zipper.I13": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test operations never change the zipper they are given"
+          ]
+        },
+        "ex_zipper.zipper.I14": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test new/2 accepts any atom; the guard is the only argument check",
+            "test new/2 raises FunctionClauseError at the call for a non-atom module"
+          ]
+        },
+        "ex_zipper.zipper.I15": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test list_zipper/1 accepts any list, including the empty list",
+            "test list_zipper/1 raises FunctionClauseError at the call for a non-list"
+          ]
+        },
+        "ex_zipper.zipper.I2": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test new/2 behaves like zipper/4 built from the module's callbacks",
+            "test new/2 does not check callbacks; a missing one raises on first use"
+          ]
+        },
+        "ex_zipper.zipper.I3": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test the Tree behaviour has exactly three required callbacks"
+          ]
+        },
+        "ex_zipper.zipper.I4": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test list_zipper/1: lists are branches, their own children, and rebuilt from children"
+          ]
+        },
+        "ex_zipper.zipper.I5": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test node/1 returns the focus, and the root at the end of a walk"
+          ]
+        },
+        "ex_zipper.zipper.I6": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test root/1 leaves the end of a walk so the zipper can move and edit again",
+            "test root/1 returns to the root with edits applied, and is a no-op at the root"
+          ]
+        },
+        "ex_zipper.zipper.I7": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test lefts/1 and rights/1 list siblings in left-to-right order",
+            "test lefts/1 and rights/1 raise at the root and at the end"
+          ]
+        },
+        "ex_zipper.zipper.I8": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test path/1 lists ancestors from the root down, excluding the focus"
+          ]
+        },
+        "ex_zipper.zipper.I9": {
+          "failing": 0,
+          "kind": "functional",
+          "passing": 0,
+          "status": "active",
+          "testable": true,
+          "tests": [
+            "test branch?/1 and children/1 work at the end of a walk",
+            "test branch?/1 is true for empty branches; children/1 raises on leaves"
+          ]
+        }
+      }
+    },
+    "system": {
+      "active": 0,
+      "app": "system",
+      "coverage": null,
+      "covered": 0,
+      "form": "system",
+      "obligations": {}
+    }
+  },
+  "covenant": "0.2.0",
+  "mode": "static",
+  "totals": {
+    "active": 37,
+    "coverage": 1.0,
+    "covered": 37
+  }
+}

@@ -1,0 +1,24 @@
+- id: unchecked-tree-callbacks
+  date: "2026-11-22"
+  decision: new/2 does not check that the module defines branch?/1, children/1 and make_node/2; a missing callback raises UndefinedFunctionError on first use.
+  driver: Checking would need the module loaded and Code.ensure_loaded/function_exported? on every construction; @behaviour already gives a compile-time warning.
+  alternatives:
+    - option: Raise ArgumentError from new/2 when a callback is missing
+      rejected: Adds a runtime cost to every zipper built for a check the compiler already makes.
+  invariant: ex_zipper.zipper.I2
+  approved_by: Michael Berkowitz (1.0.0, 2026-11-22)
+  conditions:
+    - text: The behaviour is defined in lib/ex_zipper/tree.ex
+      check: { kind: file, path: lib/ex_zipper/tree.ex }
+
+- id: guard-clause-argument-errors
+  date: "2026-11-30"
+  decision: Constructors reject an argument of the wrong type with the FunctionClauseError Elixir raises from their guard (is_atom for new/2, is_list for list_zipper/1), not with ExZipper.Error.
+  driver: A wrong argument type is a programming error in the caller, not a zipper operation that cannot be performed on a focus; there is no focus to report, and failing at the call beats a zipper that breaks on first use.
+  alternatives:
+    - option: Raise ExZipper.Error with a new reason such as :invalid_module
+      rejected: ExZipper.Error describes failed operations on a focus; a constructor has no focus yet.
+    - option: Drop the guards and let a bad argument fail later
+      rejected: new/2 would fail at the first navigation with a less clear error, and list_zipper/1 would silently build a single-leaf zipper.
+  invariant: ex_zipper.zipper.I14
+  approved_by: Michael Berkowitz (2026-11-30)
