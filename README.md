@@ -23,24 +23,48 @@ documentation [here](https://hexdocs.pm/ex_zipper/ExZipper.Zipper.html) for usag
 
     iex> Zipper.list_zipper([1,[],2,[3,[4,5]]])
 
-For more complex cases, `ExZipper.Zipper.zipper/4` provides a mechanism to
-define your own zipper, passing for its first three arguments functions to
+For other tree shapes, define a module that implements the `ExZipper.Tree`
+behaviour and pass it, along with your root data structure, to
+`ExZipper.Zipper.new/2`. The behaviour has three callbacks:
 
-1. determine whether a node is a branch
-2. return the children of a branch node
-3. create a new node from an existing node and a new set of children
-
-and your root data structure as its fourth argument.
+1. `branch?/1` returns whether a node is a branch (a node that can have
+   children, even if it currently has none)
+2. `children/1` returns the children of a branch node, in order
+3. `make_node/2` returns a new node built from an existing node and a new
+   list of children. For any branch `node`, `children(make_node(node, kids))`
+   must equal `kids`, or edits made through the zipper will be lost when the
+   tree is rebuilt
 
 For example, to create a zipper for a data structure of nested maps,
 where a branch's children are defined under the `:kids` key:
 
-      iex> Zipper.zipper(
-      ...>   fn node -> is_map(node) and Map.has_key?(node, :kids) end,
-      ...>   fn %{kids: kids} -> kids end,
-      ...>   fn node, new_kids -> %{node | kids: new_kids} end,
-      ...>   %{ value: "top", kids: [%{value: "first inner"}, %{value: "last inner"}]}
-      ...> )
+```elixir
+defmodule MapTree do
+  @behaviour ExZipper.Tree
+
+  @impl true
+  def branch?(node), do: is_map(node) and Map.has_key?(node, :kids)
+
+  @impl true
+  def children(%{kids: kids}), do: kids
+
+  @impl true
+  def make_node(node, kids), do: %{node | kids: kids}
+end
+
+Zipper.new(
+  MapTree,
+  %{value: "top", kids: [%{value: "first inner"}, %{value: "last inner"}]}
+)
+```
+
+Declaring `@behaviour ExZipper.Tree` is optional, but it lets the compiler
+warn about missing callbacks. `Zipper.new/2` does not check the module, so
+without it a missing callback raises an `UndefinedFunctionError` the first
+time the zipper calls it.
+
+For a one-off tree that doesn't warrant a module, `ExZipper.Zipper.zipper/4`
+takes the same three functions as arguments, followed by the root.
 
 ### Navigating zippers
 
