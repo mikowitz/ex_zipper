@@ -14,4 +14,4 @@ defmodule ExZipper.TestHelpers do
   end
 end
 
-ExUnit.start()
+ExUnit.start(formatters: [ExUnit.CLIFormatter, Covenant.Formatter])

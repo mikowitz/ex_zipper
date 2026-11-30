@@ -1,0 +1,10 @@
+- id: map-branch-first
+  date: "2026-11-22"
+  decision: map/2 is edit-then-next over the walk, so a branch is replaced before its children are visited and the walk descends into the replacement.
+  driver: It is the natural composition of edit/2 and next/1, and lets fun reshape a subtree (reverse, filter) before the walk reaches it.
+  alternatives:
+    - option: Post-order map (children first, then the branch)
+      rejected: fun would see already-mapped children, and could not prune or reorder before the walk visits them.
+  invariant: ex_zipper.traversal.I4
+  approved_by: Michael Berkowitz (1.0.0, 2026-11-22)
+  source: ["lib/ex_zipper/zipper.ex (map/2 docs)"]

@@ -9,7 +9,7 @@ defmodule ExZipper.MixProject do
       app: :ex_zipper,
       name: "ExZipper",
       version: @version,
-      elixir: "~> 1.17",
+      elixir: "~> 1.18",
       deps: deps(),
       description: "Huet's zippers in Elixir",
       source_url: @source_url,
@@ -37,6 +37,7 @@ defmodule ExZipper.MixProject do
 
   defp deps do
     [
+      {:covenant, "~> 0.2", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:excoveralls, "~> 0.18.5", only: [:dev, :test], runtime: false},

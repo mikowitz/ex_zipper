@@ -91,7 +91,6 @@ defmodule ExZipper.Zipper.Navigation do
   end
 
   @doc false
-  def left?(%Zipper{crumbs: nil}), do: false
   def left?(%Zipper{crumbs: %{left: []}}), do: false
   def left?(_), do: true
 
@@ -137,8 +136,8 @@ defmodule ExZipper.Zipper.Navigation do
   end
 
   @spec prev(Zipper.t()) :: Zipper.t()
-  def prev(%Zipper{crumbs: :end} = zipper), do: ExZipper.raise_error(:prev_of_end, zipper)
   def prev(%Zipper{crumbs: nil} = zipper), do: zipper
+  def prev(%Zipper{crumbs: :end} = zipper), do: ExZipper.raise_error(:prev_of_end, zipper)
 
   def prev(%Zipper{} = zipper) do
     case left?(zipper) do

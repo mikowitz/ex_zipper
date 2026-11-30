@@ -55,7 +55,6 @@ defmodule ExZipper.Zipper do
   def zipper(is_branch, children, make_node, root) do
     %__MODULE__{
       focus: root,
-      crumbs: nil,
       functions: %{
         branch?: is_branch,
         children: children,
